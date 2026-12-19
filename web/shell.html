@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1826">
+<meta name="description" content="GODWORLD — управляйте планетой, создавайте страны и исследуйте свой мир от первого лица. Игра для компьютера и телефона.">
+<title>GODWORLD — пиксельная песочница</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23142131'/%3E%3Cpath fill='%23ffce52' d='M24 1L29 19L47 24L29 29L24 47L19 29L1 24L19 19Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body,html,#canvas{margin:0;border:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;background:#0a1826;color:#fff3df;font-family:system-ui,sans-serif}#canvas{display:block;outline:0}#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#153f49,#0c1d30 65%,#081422)}main{width:min(84vw,460px)}svg{width:min(14vh,96px)}h1{font:700 clamp(1.7rem,7vw,3rem) Georgia,serif;letter-spacing:.04em;margin:16px 0 26px}progress{width:82%;height:7px;background:#26425b;appearance:none;border:none;border-radius:5px;overflow:hidden}progress::-webkit-progress-bar{background:#26425b}progress::-webkit-progress-value{background:#56e8d7}progress::-moz-progress-bar{background:#56e8d7}p{font-size:15px;color:#c1d6e0;margin:14px 0}small{color:#95b5c3}button{padding:12px 24px;font:inherit;color:#63f7dd;background:#103c45;border:1px solid;border-radius:8px;cursor:pointer}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="GODWORLD"></canvas>
+<section id="loading"><main>
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffd348" d="M24 0l4 18 12-10-10 12 18 4-18 4 10 12-12-10-4 18-4-18L8 40l10-12-18-4 18-4L8 8l12 10z"/><path fill="#fffccc" d="M24 0v24l4-6M0 24h24l-6-4m6 28V24l-4 6m28-6H24l6 4"/></svg>
+<h1>GODWORLD</h1>
+<progress id="bar" max="1" aria-label="Загрузка"></progress>
+<p id="msg" role="status">Загрузка игры…</p>
+<small id="hint"></small><noscript>Включите JavaScript, чтобы играть.</noscript>
+<button id="retry" hidden onclick="location.reload()">Попробовать снова</button>
+</main></section>
+<script src="$GODOT_URL"></script>
+<script>
+const stage=document.getElementById('canvas'),loading=document.getElementById('loading'),msg=document.getElementById('msg'),bar=document.getElementById('bar'),hint=document.getElementById('hint'),retry=document.getElementById('retry');
+hint.textContent=matchMedia('(pointer:coarse)').matches?'Поверните телефон горизонтально':'Щёлкните по жителю, чтобы играть от первого лица';
+stage.oncontextmenu=e=>e.preventDefault();
+window.addEventListener('keydown',e=>{if(['F5','F9'].includes(e.key))e.preventDefault()},true);
+function fail(err){console.error(err);loading.style.display='grid';msg.textContent=String(err);bar.hidden=true;hint.hidden=true;retry.hidden=false}
+async function boot(){
+ if(typeof Engine==='undefined')throw 'Не удалось загрузить игру. Проверьте подключение.';
+ const missing=Engine.getMissingFeatures({threads:false});
+ if(missing.length)throw 'Браузер не поддерживает '+missing.join(', ');
+ const engine=new Engine($GODOT_CONFIG);
+ await engine.startGame({canvas:stage,onProgress:(n,total)=>{
+ if(total>0){bar.value=n/total;msg.textContent=n===total?'Создаём мир…':'Загрузка игры · '+Math.floor(100*n/total)+' %'}
+ },onExit:()=>{loading.style.display='grid';msg.textContent='Игра завершена';bar.hidden=true;retry.hidden=false;retry.textContent='Играть снова'}});
+ loading.style.display='none';stage.focus();
+}
+boot().catch(fail);
+</script>
+</body>
+</html>

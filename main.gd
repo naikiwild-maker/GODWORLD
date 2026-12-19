@@ -75,7 +75,7 @@ func generate(k,s,num,f,o,p,m,r,c,continents=4,islands=12):
 	waiting=true
 	status.text="Создаём мир…"
 	var next=W.new()
-	if OS.has_feature("web") and not OS.has_feature("threads"):
+	if OS.has_feature("web"):
 		next.generate(k,s,num,f,o,p,m,r,c,continents,islands)
 		ready_world=next;return
 	thread.start(func():
@@ -563,8 +563,8 @@ func slots():
 		list.select(0)
 		button(v,"Загрузить выбранную карту",func():
 			if list.is_anything_selected():load_game("maps/"+entries[list.get_selected_items()[0]]))
-	label(v,"Для переноса используйте файлы .god из папки карт.\nПри загрузке текущий мир будет заменён.",14)
-	if not phone:button(v,"Открыть папку карт",func():OS.shell_open(ProjectSettings.globalize_path("user://maps")))
+	label(v,"Карты сохраняются в этом браузере на этом устройстве.\nПри загрузке текущий мир будет заменён." if OS.has_feature("web") else "Для переноса используйте файлы .god из папки карт.\nПри загрузке текущий мир будет заменён.",14)
+	if not phone and not OS.has_feature("web"):button(v,"Открыть папку карт",func():OS.shell_open(ProjectSettings.globalize_path("user://maps")))
 func library():
 	var v=popup("Создать мир")
 	var r=row(v)
@@ -667,7 +667,7 @@ func settings():
 	var r=row(v);label(r,"Скорость")
 	for k in [1,2,4,5,8,10,50,100]:button(r,"×"+str(k),func():speed=k;close();rebuild(),speed==k)
 	button(v,"Загрузить автосохранение",load_game.bind("auto"))
-	if not phone:button(v,"Папка миров",func():OS.shell_open(ProjectSettings.globalize_path("user://")))
+	if not phone and not OS.has_feature("web"):button(v,"Папка миров",func():OS.shell_open(ProjectSettings.globalize_path("user://")))
 	button(v,"Сохранить мир",func():close();save_game())
 func exit_menu():
 	var v=popup("Выйти из GODWORLD?")

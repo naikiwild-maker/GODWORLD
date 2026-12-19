@@ -105,6 +105,11 @@ func btn(p,x,y,a,b,s,fn,k="",n=25,col=INK,sz=20,on=false,flat=false):
 			for state in ["normal","hover","pressed","disabled"]:
 				var skin=c.get_theme_stylebox(state)
 				skin.content_margin_left=pad;skin.content_margin_right=pad
+	if s.ends_with("▾") or s.ends_with("▴"):
+		var arrow=icon(c,"chevron",a-24,(b-16)/2,16,col)
+		if s.length()==1:arrow.position.x=(a-16)/2
+		if s.ends_with("▴"):arrow.flip_v=true
+		s=s.left(-1)
 	c.text=s;c.pressed.connect(fn)
 	return c
 func build():

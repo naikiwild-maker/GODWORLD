@@ -1,6 +1,7 @@
 extends RefCounted
 # UI glyphs in a common 48-unit grid.
 const SHAPES={
+"chevron":'<path d="M6 14L24 36 42 14Z"/>',
 "star":'<path fill="#ffd348" d="M24 0l4 18 12-10-10 12 18 4-18 4 10 12-12-10-4 18-4-18L8 40l10-12-18-4 18-4L8 8l12 10z"/><path fill="#fffccc" d="M24 0v24l4-6M0 24h24l-6-4m6 28V24l-4 6m28-6H24l6 4"/><circle cx="24" cy="24" r="3" fill="#fff"/>',
 "globe":'<circle cx="24" cy="24" r="20" fill="none" stroke="@" stroke-width="3"/><path d="M9 11l9-6 12 1-3 5-6-1 2 4-6 2-4 6 3 2 6-1 5 6-6 11-3-9-6-5-5-9zm23-3-2 7 7 3-6 5 5 8 3-3 5-9-5-6z"/>',
 "mount":'<path d="M0 40L16 12l5 8L29 5l18 35z" fill="#639a50"/><path d="M29 5L11 40h17l4-14 6 6z" fill="#9bd374"/><path d="M21 20l8-15 8 15-7-4-3 5-2-5zM10 23l6-11 5 9-5-3z" fill="#dceeb6"/><path d="M29 42l5-7h-3l6-7h-3l6-9 6 9h-3l5 7h-3l4 7z" fill="#47825a"/>',
