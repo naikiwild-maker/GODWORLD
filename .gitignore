@@ -1,0 +1,8 @@
+.godot/
+*.tmp
+*.log
+export_credentials.cfg
+build/
+dist/
+.DS_Store
+Thumbs.db
